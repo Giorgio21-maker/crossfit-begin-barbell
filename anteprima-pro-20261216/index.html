@@ -124,11 +124,14 @@ main.home-main{display:grid;grid-template-rows:minmax(0,1.05fr) minmax(0,1.95fr)
  font-size:7px;font-size:clamp(7px,14cqw,10px);line-height:1.05;letter-spacing:-.18px;
  white-space:nowrap;margin:0;max-width:100%;
 }
+.demo-strip{display:flex;align-items:center;justify-content:center;gap:6px;line-height:1.3}
+.demo-strip .icon{width:12px;height:12px;margin:0}
+.demo-strip time{white-space:nowrap}
 </style></head><body>
 <div class="desktop-caption"><span class="preview-dot"></span> ANTEPRIMA DEMO <span class="desktop-sep">·</span> Prova il nuovo design</div>
 <div class="phone">
 <div class="status"><span id="clock">16:42</span><div class="island"></div><span class="status-right">▮▮▮ ▰</span></div>
-<header id="header"></header><div class="demo-strip">ANTEPRIMA · DATI SALVATI IN LOCALE</div>
+<header id="header"></header><div class="demo-strip"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="16" rx="3"/><path d="M8 3v4m8-4v4M4 10h16M8 15h2m4 0h2m-8 3h2"/></svg><time id="todayDate">DATA DI OGGI</time></div>
 <main id="main"></main>
 <nav id="nav" aria-label="Navigazione principale"></nav>
 <div class="home-indicator"></div>
@@ -175,7 +178,14 @@ let screen='home',calcMode='Calcolo carico',recordTab='I miei max',selected=data
 const nav=[['home','Home'],['workout','Allenamento'],['barbell','Bilanciere'],['trophy','Massimali'],['history','Storico']];
 const titles={home:'Home',workout:'Allenamento',barbell:'Bilanciere',trophy:'Massimali',history:'Storico'};
 const main=q('#main'),header=q('#header'),modal=q('#modal');
-function clock(){q('#clock').textContent=new Date().toLocaleTimeString('it-IT',{hour:'2-digit',minute:'2-digit'})}clock();setInterval(clock,30000);
+function clock(){
+ const now=new Date();
+ q('#clock').textContent=now.toLocaleTimeString('it-IT',{hour:'2-digit',minute:'2-digit'});
+ const dateLabel=q('#todayDate');
+ dateLabel.textContent=now.toLocaleDateString('it-IT',{weekday:'long',day:'numeric',month:'long'}).toLocaleUpperCase('it-IT');
+ dateLabel.dateTime=now.getFullYear()+'-'+String(now.getMonth()+1).padStart(2,'0')+'-'+String(now.getDate()).padStart(2,'0');
+}
+clock();setInterval(clock,30000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)clock()});window.addEventListener('pageshow',clock);
 function rec(n){return data.records.find(r=>r.name===n)?.kg||0}
 function toast(msg){const t=q('#toast');t.textContent=msg;t.classList.add('show');clearTimeout(toast.id);toast.id=setTimeout(()=>t.classList.remove('show'),2300)}
 function seg(items,active,attr){return '<div class="segmented">'+items.map(n=>'<button type="button" class="'+(n===active?'active':'')+'" data-'+attr+'="'+esc(n)+'">'+esc(n)+'</button>').join('')+'</div>'}
