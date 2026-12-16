@@ -110,7 +110,21 @@ main.home-main{display:grid;grid-template-rows:minmax(0,1.05fr) minmax(0,1.95fr)
 .draft-clear{color:var(--muted);background:none;border:0;padding:5px 2px;font-size:12px;font-weight:650}
 .draft-clear[hidden],.draft-status[hidden]{display:none}
 </style>
-</head><body>
+<style>
+/* Fit both labels inside the usable diameter, including small Safari viewports. */
+.home-main .ring-inner{
+ container-type:inline-size;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;
+ text-align:center;min-width:0;min-height:0;overflow:hidden;-webkit-text-size-adjust:100%;text-size-adjust:100%;
+}
+.home-main .ring-inner b{
+ font-size:15px;font-size:clamp(14px,34cqw,23px);line-height:1;letter-spacing:-.6px;
+ white-space:nowrap;margin:0;font-variant-numeric:tabular-nums;
+}
+.home-main .ring-inner small{
+ font-size:7px;font-size:clamp(7px,14cqw,10px);line-height:1.05;letter-spacing:-.18px;
+ white-space:nowrap;margin:0;max-width:100%;
+}
+</style></head><body>
 <div class="desktop-caption"><span class="preview-dot"></span> ANTEPRIMA DEMO <span class="desktop-sep">·</span> Prova il nuovo design</div>
 <div class="phone">
 <div class="status"><span id="clock">16:42</span><div class="island"></div><span class="status-right">▮▮▮ ▰</span></div>
