@@ -136,6 +136,22 @@ main.home-main{display:grid;grid-template-rows:minmax(0,1.05fr) minmax(0,1.95fr)
 .history-exercises{border-top:1px solid #333a34;margin:0 10px;padding:7px 0;font-size:13px;line-height:1.4;color:#c3cdc2}
 .history-exercises>div{display:flex;justify-content:space-between;gap:8px;padding:3px 4px}.history-exercises>div span:last-child{white-space:nowrap;color:var(--muted)}
 .history-card .saved-action{font-size:12px;min-height:44px}
+/* iPhone viewport alignment – browser & installed mode */
+@media(max-width:500px){
+ html{width:100%;height:100%;overflow:hidden;background:var(--bg)}
+ body{width:100%;height:100%;height:100dvh;min-height:0;padding:0;overflow:hidden;align-items:stretch}
+ .phone{width:100%;height:100%;min-height:0;flex:1 1 auto;max-height:none;overflow:hidden}
+ .phone.home-screen header{padding-top:max(12px,calc(env(safe-area-inset-top,0px) + 6px));padding-bottom:8px}
+ nav{margin-top:0;flex-shrink:0;padding-bottom:max(8px,env(safe-area-inset-bottom,0px))}
+ html.is-standalone{background:#151916}
+ html.is-standalone body{position:fixed;inset:0;width:auto;height:auto;min-height:0;overflow:hidden}
+ html.is-standalone .phone{position:fixed;inset:0;width:auto;height:auto;min-height:0;max-height:none;flex:none}
+}
+@media(display-mode:standalone) and (max-width:500px){
+ html{background:#151916}
+ body{position:fixed;inset:0;width:auto;height:auto;min-height:0;overflow:hidden}
+ .phone{position:fixed;inset:0;width:auto;height:auto;min-height:0;max-height:none;flex:none}
+}
 </style></head><body>
 <div class="desktop-caption"><span class="preview-dot"></span> CROSSFIT BEGIN <span class="desktop-sep">·</span> BARBELL PRO</div>
 <div class="phone">
@@ -147,6 +163,7 @@ main.home-main{display:grid;grid-template-rows:minmax(0,1.05fr) minmax(0,1.95fr)
 </div>
 <div id="modal" hidden></div><div id="toast" role="status"></div>
 <script>'use strict';
+if(navigator.standalone===true||window.matchMedia('(display-mode: standalone)').matches)document.documentElement.classList.add('is-standalone');
 const paths={home:'<path d="M3 11 12 3l9 8v9a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/>',workout:'<rect x="4" y="5" width="16" height="16" rx="3"/><path d="M8 3v4m8-4v4M4 10h16M8 15h2m4 0h2m-8 3h2"/>',barbell:'<path d="M2 12h20M6 5v14M9 8v8m6-8v8m3-11v14M3 9v6m18-6v6"/>',trophy:'<path d="M8 3h8v8a4 4 0 0 1-8 0zM8 5H4v3a5 5 0 0 0 5 5m7-8h4v3a5 5 0 0 1-5 5m-3 2v5m-5 1h10"/>',history:'<path d="M4 20h17M5 16v-4h3v4m3 0V8h3v8m3 0V3h3v13"/>',settings:'<path d="m9 3-.8 2.8-2.7.5L4 9l2 2v2l-2 2 1.5 2.7 2.7.5L9 21h6l.8-2.8 2.7-.5L20 15l-2-2v-2l2-2-1.5-2.7-2.7-.5L15 3z"/><circle cx="12" cy="12" r="3"/>',plus:'<path d="M12 5v14M5 12h14"/>',play:'<path d="m8 5 12 7-12 7z" fill="currentColor"/>',pause:'<path d="M9 5v14M15 5v14" stroke-width="4"/>',info:'<circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-9h.01"/>',timer:'<circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 2h6m-3 0v3m5 1 2-2"/>',note:'<rect x="4" y="4" width="16" height="16" rx="2"/><path d="M8 9h8m-8 4h8m-8 4h5"/>',target:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><path d="m12 12 9-9m-4 0h4v4"/>',close:'<path d="m6 6 12 12M18 6 6 18"/>',check:'<path d="m5 12 4 4 10-10"/>',expand:'<path d="M14 4h6v6m0-6-7 7M10 20H4v-6m0 6 7-7"/>'};
 const ico=k=>'<svg class="icon" viewBox="0 0 24 24" aria-hidden="true">'+paths[k]+'</svg>';
 const q=s=>document.querySelector(s), fmt=n=>Number(n).toLocaleString('it-IT',{maximumFractionDigits:2}), esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));

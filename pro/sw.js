@@ -1,5 +1,5 @@
 'use strict';
-const CACHE='crossfit-pro-shell-v2';
+const CACHE='crossfit-pro-shell-v3';
 const BASE=new URL('./',self.registration.scope);
 const HOME=new URL('index.html',BASE).href;
 const ASSETS=['./','./index.html','./manifest.json','./icon-192.png','./icon-512.png'].map(p=>new URL(p,BASE).href);
